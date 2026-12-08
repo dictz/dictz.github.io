@@ -1,7 +1,7 @@
 
 'use strict';
 
-const CACHE_NAME = 'HTML_v6:261207_test';
+const CACHE_NAME = 'HTML_v7:261207_test';
 const ASSETS_TO_CACHE = [
   '/test.html',
   '/pwa.json',
