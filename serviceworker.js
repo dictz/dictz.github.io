@@ -1,6 +1,6 @@
 // Создано «Алиса AI»HTML/html_dabkrs_dabruks_examples_261212/dabkrs_dabruks_examplesHTML/html_dabkrs_dabruks_examples_261212/dabkrs_dabruks_examplesHTML/html_dabkrs_dabruks_examples_261212/dabkrs_dabruks_examplesHTML/html_dabkrs_dabruks_examples_261212/dabkrs_dabruks_examplesHTML/html_dabkrs_dabruks_examples_261212/dabkrs_dabruks_examplesHTML/html_dabkrs_dabruks_examples_261212/dabkrs_dabruks_examplesHTML/html_dabkrs_dabruks_examples_261212/dabkrs_dabruks_examplesHTML/html_dabkrs_dabruks_examples_261212/dabkrs_dabruks_examplesHTML/html_dabkrs_dabruks_examples_261212/dabkrs_dabruks_examplesHTML/html_dabkrs_dabruks_examples_261212/dabkrs_dabruks_examples
 'use strict';
-const CACHE_NAME = 'HTML_v8:261212_dabkrs_dabruks_examples';
+const CACHE_NAME = 'HTML_v8:26112_dabkrs_dabruks_examples';
 const ASSETS_TO_CACHE = [
   '/t.html',
   '/pwa.json',
