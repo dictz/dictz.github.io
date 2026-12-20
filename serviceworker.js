@@ -1,5 +1,5 @@
 'use strict';
-const CACHE_NAME = 'dictz.github.io_index.html_v_3';
+const CACHE_NAME = 'dictz.github.io_index.html_v_4';
 const ASSETS_TO_CACHE = [
   '/index.html',
   '/bkrs-db_to_dsx.html',
