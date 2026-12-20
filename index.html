@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<title>dictz</title>
+<meta name="description" content="Converters and viewers dictionary databases CC-CEDICT, DSL(simplified), 大БКРС."/>
+
+<style>
+
+  * {
+    border-color: gray;
+    box-sizing: border-box;
+    font-family: 'sans';
+  }
+
+  body {
+    padding: 0 10px;
+    max-width: 950px;
+    margin: 0 auto;
+    font-size: 1rem;
+  }
+
+  .sw-banner {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    margin: 10px 0;
+    border: 1px solid gray;
+    border-radius: 4px;
+    flex-wrap: wrap;
+  }
+  .sw-banner.visible {
+    display: flex;
+  }
+  .sw-banner-actions {
+    display: flex;
+    gap: 6px;
+  }
+  .sw-banner button {
+    padding: 4px 10px;
+    cursor: pointer;
+    border: 1px solid gray;
+    border-radius: 4px;
+    font-weight: bold;
+  }
+
+  .lang-switch {
+    float: right;
+    display: flex;
+    gap: 5px;
+  }
+  .lang-switch button {
+    padding: 5px 10px;
+    cursor: pointer;
+    border: 1px solid gray;
+    border-radius: 4px;
+    font-weight: bold;
+  }
+  .lang-switch button.active {
+    border-color: #f22;
+    border-width: 3px;
+  }
+
+  ul li {
+    margin-top: 30px;
+    margin-bottom: 30px;
+  }
+
+  @media (prefers-color-scheme:dark) {
+    body, div {
+      color: #d5d5d5;
+      background-color: #252525;
+    }
+    .sw-banner {
+      background-color: #323232;
+    }
+    .p {
+      color: #3d3;
+    }
+    a:link {
+      color: #bb2;
+    }
+    a:visited {
+      color: skyblue;
+    }
+    ::selection {
+      color: black;
+      background: yellow;
+    }
+  }
+
+  @media (prefers-color-scheme:light) {
+    body, div {
+      color: #000;
+      background-color: #f5f5f5;
+    }
+    .sw-banner {
+      background-color: #e9e9e9;
+    }
+    .p {
+      color: green;
+    }
+    a:link {
+      color: blue;
+    }
+    a:visited {
+      color: purple;
+    }
+    ::selection {
+      color: black;
+      background: lightskyblue;
+    }
+  }
+
+</style>
+</head>
+<body>
+
+  <div id="sw-banner" class="sw-banner" role="status" aria-live="polite">
+    <span id="sw-banner-text"></span>
+    <span class="sw-banner-actions">
+      <button type="button" id="sw-reload-btn" onclick="location.reload()"></button>
+      <button type="button" id="sw-close-btn" onclick="hideBanner()" aria-label="Close">✕</button>
+    </span>
+  </div>
+
+  <header>
+    <div class="lang-switch">
+      <button type="button" id="btn-ru" onclick="setLang('ru')">RU</button>
+      <button type="button" id="btn-en" onclick="setLang('en')">EN</button>
+      <button type="button" id="btn-zh" onclick="setLang('zh')">中文</button>
+    </div>
+    <h3>🔸<a href="https://github.com/dictz">GitHub</a>&nbsp;&nbsp;🔹<a href="https://gitflic.ru/user/dictz">GitFlic</a></h3>
+  </header>
+  <hr><br>
+  <h3 data-i18n="converters_title">🔻 HTML конвертеры</h3>
+  <ul>
+    <li data-i18n-html="cedict_to_dsl">
+      <a href="cedict_to_dsl.html">cedict_to_dsl.html</a> Конвертация CC-CEDICT (<i>https://www.mdbg.net</i>) в DSL формат.
+    </li>
+    <li data-i18n-html="cedict_converter">
+      <a href="cedict_converter.html">cedict_converter.html</a> Конвертация CC-CEDICT (<i>https://www.mdbg.net</i>) в форматы StarDict и MDict.
+    </li>
+    <li data-i18n-html="bkrs_db_converter">
+      <a href="bkrs-db_converter.html">bkrs-db_converter.html</a> Конвертация словарных баз загруженных с <i>https://bkrs.info/p47#today</i> (внизу страницы «Словарные базы за сегодня») в форматы StarDict и MDict.
+    </li>
+    <li data-i18n-html="dsl_converter">
+      <a href="dsl_converter.html">dsl_converter.html</a> Конвертация словарей в формате DSL (с упрощённой разметкой) в форматы StarDict и MDict.
+    </li>
+    <li data-i18n-html="bkrs_db_to_dsx">
+      <a href="bkrs-db_to_dsx.html">bkrs-db_to_dsx.html</a> Конвертация словарных баз загруженных с <i>https://bkrs.info/p47#today</i> (внизу страницы «Словарные базы за сегодня») в «HTML» формат.
+    </li>
+    <li data-i18n-html="dictz">
+      <a href="dictz.html">dictz.html</a> DictZip сжатие файлов (GZip сжатие для произвольного чтения, соответствует стандарту <i>RFC 1952</i>)
+    </li>
+  </ul>
+
+  <hr><br>
+  <h3 data-i18n="viewers_title">🔻 HTML просмотрщики</h3>
+  <p data-i18n-html="viewers_desc">
+    Выбор и просмотр словарных баз в браузере. Через функцию <i>@export</i> доступен «iHTML» формат:
+  </p>
+  <ul>
+    <li data-i18n-html="dsl_viewer">
+      <a href="dsl_viewer.html">dsl_viewer.html</a> (для DSL с упрощённой разметкой)
+    </li>
+    <li><a href="bkrs-db_viewer.html">bkrs-db_viewer.html</a></li>
+    <li><a href="cedict_viewer.html">cedict_viewer.html</a></li>
+  </ul>
+  <br><br>
+
+  <script>
+    const translations = {
+      ru: {
+        converters_title: "🔻 HTML конвертеры",
+        cedict_to_dsl: '<a href="cedict_to_dsl.html">cedict_to_dsl.html</a> Конвертация CC-CEDICT (<i>https://www.mdbg.net</i>) в DSL формат.',
+        cedict_converter: '<a href="cedict_converter.html">cedict_converter.html</a> Конвертация CC-CEDICT (<i>https://www.mdbg.net</i>) в форматы StarDict и MDict.',
+        bkrs_db_converter: '<a href="bkrs-db_converter.html">bkrs-db_converter.html</a> Конвертация словарных баз загруженных с <i>https://bkrs.info/p47#today</i> (внизу страницы «Словарные базы за сегодня») в форматы StarDict и MDict.',
+        dsl_converter: '<a href="dsl_converter.html">dsl_converter.html</a> Конвертация словарей в формате DSL (с упрощённой разметкой) в форматы StarDict и MDict.',
+        bkrs_db_to_dsx: '<a href="bkrs-db_to_dsx.html">bkrs-db_to_dsx.html</a> Конвертация словарных баз загруженных с <i>https://bkrs.info/p47#today</i> (внизу страницы «Словарные базы за сегодня») в «HTML» формат.',
+        dictz: '<a href="dictz.html">dictz.html</a> DictZip сжатие файлов (GZip сжатие для произвольного чтения, соответствует стандарту <i>RFC 1952</i>)',
+        viewers_title: "🔻 HTML просмотрщики",
+        viewers_desc: 'Выбор и просмотр словарных баз в браузере. Через функцию <i>@export</i> доступен «iHTML» формат:',
+        dsl_viewer: '<a href="dsl_viewer.html">dsl_viewer.html</a> (для DSL с упрощённой разметкой)',
+        app_installed: "Готово к работе офлайн",
+        app_updated: "Доступна новая версия, обновите страницу",
+        reload_btn: "Обновить"
+      },
+      en: {
+        converters_title: "🔻 HTML Converters",
+        cedict_to_dsl: '<a href="cedict_to_dsl.html">cedict_to_dsl.html</a> Convert CC-CEDICT (<i>https://www.mdbg.net</i>) to DSL format.',
+        cedict_converter: '<a href="cedict_converter.html">cedict_converter.html</a> Convert CC-CEDICT (<i>https://www.mdbg.net</i>) to StarDict and MDict formats.',
+        bkrs_db_converter: '<a href="bkrs-db_converter.html">bkrs-db_converter.html</a> Convert dictionary databases downloaded from <i>https://bkrs.info/p47#today</i> (at the bottom of the page "Dictionary databases for today") to StarDict and MDict formats.',
+        dsl_converter: '<a href="dsl_converter.html">dsl_converter.html</a> Convert dictionaries in DSL format (with simplified markup) to StarDict and MDict formats.',
+        bkrs_db_to_dsx: '<a href="bkrs-db_to_dsx.html">bkrs-db_to_dsx.html</a> Convert dictionary databases downloaded from <i>https://bkrs.info/p47#today</i> (at the bottom of the page "Dictionary databases for today") to "HTML" format.',
+        dictz: '<a href="dictz.html">dictz.html</a> DictZip file compression (GZip compression for random access, compliant with <i>RFC 1952</i>)',
+        viewers_title: "🔻 HTML Viewers",
+        viewers_desc: 'Select and view dictionary databases in the browser. "iHTML" format is available via the <i>@export</i> function:',
+        dsl_viewer: '<a href="dsl_viewer.html">dsl_viewer.html</a> (for DSL with simplified markup)',
+        app_installed: "Ready for offline use",
+        app_updated: "A new version is available, refresh the page",
+        reload_btn: "Refresh"
+      },
+      zh: {
+        converters_title: "🔻 HTML 转换工具",
+        cedict_to_dsl: '<a href="cedict_to_dsl.html">cedict_to_dsl.html</a> 将 CC-CEDICT（<i>https://www.mdbg.net</i>）转换为 DSL 格式。',
+        cedict_converter: '<a href="cedict_converter.html">cedict_converter.html</a> 将 CC-CEDICT（<i>https://www.mdbg.net</i>）转换为 StarDict 和 MDict 格式。',
+        bkrs_db_converter: '<a href="bkrs-db_converter.html">bkrs-db_converter.html</a> 将从 <i>https://bkrs.info/p47#today</i>（页面底部“今日词典库”）下载的词典数据库转换为 StarDict 和 MDict 格式。',
+        dsl_converter: '<a href="dsl_converter.html">dsl_converter.html</a> 将 DSL 格式词典（简化标记）转换为 StarDict 和 MDict 格式。',
+        bkrs_db_to_dsx: '<a href="bkrs-db_to_dsx.html">bkrs-db_to_dsx.html</a> 将从 <i>https://bkrs.info/p47#today</i>（页面底部“今日词典库”）下载的词典数据库转换为“HTML”格式。',
+        dictz: '<a href="dictz.html">dictz.html</a> DictZip 文件压缩（支持随机读取的 GZip 压缩，符合 <i>RFC 1952</i> 标准）',
+        viewers_title: "🔻 HTML 浏览器",
+        viewers_desc: '在浏览器中选择并查看词典数据库。通过 <i>@export</i> 功能可导出为“iHTML”格式：',
+        dsl_viewer: '<a href="dsl_viewer.html">dsl_viewer.html</a>（适用于简化标记的 DSL）',
+        app_installed: "已准备好离线使用",
+        app_updated: "有新版本可用，请刷新页面",
+        reload_btn: "刷新"
+      }
+    };
+
+    const pageTimestamp = Date.now();
+    let currentLang = "ru";
+    let activeBannerKey = null;
+
+    function updateBannerText() {
+      if (!activeBannerKey) return;
+      const dict = translations[currentLang] || translations.ru;
+      document.getElementById("sw-banner-text").textContent = dict[activeBannerKey];
+      const reloadBtn = document.getElementById("sw-reload-btn");
+      reloadBtn.textContent = dict.reload_btn;
+      reloadBtn.style.display = activeBannerKey === "app_updated" ? "inline-block" : "none";
+    }
+
+    function showBanner(key) {
+      activeBannerKey = key;
+      updateBannerText();
+      document.getElementById("sw-banner").classList.add("visible");
+    }
+
+    function hideBanner() {
+      activeBannerKey = null;
+      document.getElementById("sw-banner").classList.remove("visible");
+    }
+
+    function applyTimestampToLinks() {
+      document.querySelectorAll('a[href]').forEach((link) => {
+        const rawHref = link.getAttribute('href');
+        if (!rawHref || /^(?:[a-z]+:|\/\/|#)/i.test(rawHref)) return;
+        const url = new URL(rawHref, window.location.href);
+        if (!url.pathname.endsWith('.html')) return;
+        url.searchParams.set('v', String(pageTimestamp));
+        link.setAttribute('href', `${url.pathname.split('/').pop()}${url.search}${url.hash}`);
+      });
+    }
+
+    function setLang(lang) {
+      const normalizedLang = translations[lang] ? lang : "ru";
+      const dict = translations[normalizedLang];
+      currentLang = normalizedLang;
+      document.documentElement.lang = normalizedLang === "zh" ? "zh-CN" : normalizedLang;
+      localStorage.setItem("lang", normalizedLang);
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+        const key = el.getAttribute("data-i18n-html");
+        if (dict[key]) el.innerHTML = dict[key];
+      });
+
+      document.getElementById("btn-ru").classList.toggle("active", normalizedLang === "ru");
+      document.getElementById("btn-en").classList.toggle("active", normalizedLang === "en");
+      document.getElementById("btn-zh").classList.toggle("active", normalizedLang === "zh");
+
+      updateBannerText();
+      applyTimestampToLinks();
+    }
+
+    const savedLang = localStorage.getItem("lang");
+    const browserLang = navigator.language?.slice(0, 2);
+    setLang(savedLang || (translations[browserLang] ? browserLang : "ru"));
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.addEventListener('message', function(event) {
+        if (!event.data) return;
+        const { type } = event.data;
+        if (type === 'APP_INSTALLED') showBanner('app_installed');
+        if (type === 'APP_UPDATED') showBanner('app_updated');
+      });
+      navigator.serviceWorker.register(new URL('serviceworker.js', window.location));
+    }
+  </script>
+</body>
+</html>
